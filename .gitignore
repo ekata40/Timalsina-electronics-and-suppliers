@@ -1,0 +1,11 @@
+# Dependencies only; deploy secrets through the host environment.
+node_modules
+.next
+out
+.env*
+!.env.example
+npm-debug.log*
+tmp/
+output/
+.image-inspect/
+tsconfig.tsbuildinfo

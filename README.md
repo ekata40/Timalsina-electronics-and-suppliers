@@ -28,7 +28,7 @@ The storefront links each product to `/checkout` with its product ID and quantit
 
 ## Email setup
 
-The order notification recipient is set to `timalsinaelectronic2010@gmail.com` by default and can be changed with `BUSINESS_EMAIL`. Configure an SMTP account, then set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS`. For Gmail SMTP, use an app password on an account with two-step verification; do not use your regular Gmail password. Set `EMAIL_FROM` to the authenticated sender address and `BRAND_NAME` to the desired store name. Credentials remain server-side. `EMAIL_SERVICE_API_KEY` is included for future provider changes; this starter implementation uses SMTP.
+The order notification recipient is set to `timalsinaelectronics969@gmail.com` by default and can be changed with `BUSINESS_EMAIL`. Configure an SMTP account, then set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS`. For Gmail SMTP, use an app password on an account with two-step verification; do not use your regular Gmail password. Set `EMAIL_FROM` to the authenticated sender address and `BRAND_NAME` to the desired store name. Credentials remain server-side. `EMAIL_SERVICE_API_KEY` is included for future provider changes; this starter implementation uses SMTP.
 
 ## Environment variables
 

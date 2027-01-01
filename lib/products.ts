@@ -208,4 +208,35 @@ export function isEmiEligible(product: Product) {
 export const formatPrice = (amount: number) => `NPR ${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(amount)}`;
 export const getDiscountPercent = (product: Product) => product.price !== undefined && product.oldPrice !== undefined && product.oldPrice > product.price ? Math.round((1 - product.price / product.oldPrice) * 100) : undefined;
 
+export function getProductAboutText(product: Product) {
+  const specs = product.specifications ?? [];
+  const sections: string[] = [`Overview: ${product.description}`];
+  const used = new Set<number>();
+  const addSection = (title: string, matches: (label: string) => boolean) => {
+    const selected = specs.flatMap((spec, index) => {
+      if (used.has(index) || !matches(spec.label.toLowerCase())) return [];
+      used.add(index);
+      return [`${spec.label}: ${spec.value}`];
+    });
+    if (selected.length) sections.push(`${title}: ${selected.join("; ")}.`);
+  };
+
+  if (["Mobiles", "Tablets"].includes(product.category)) {
+    addSection("Design and display", label => /display|design|build|finish|colour|color|dimension|weight|protection/.test(label));
+    addSection("Performance and software", label => /chipset|processor|cpu|gpu|operating system|software|ui|os/.test(label));
+    addSection("Camera system", label => /camera|photo|video/.test(label));
+    addSection("Battery and charging", label => /battery|charging|power/.test(label));
+    addSection("Memory and storage", label => /ram|memory|storage/.test(label));
+    addSection("Connectivity and other features", () => true);
+  } else if (specs.length) {
+    addSection("Product specifications", () => true);
+  }
+
+  const extraHighlights = product.atAGlance?.filter(item => !sections.some(section => section.includes(item))) ?? [];
+  if (extraHighlights.length) sections.push(`Highlights: ${extraHighlights.join("; ")}.`);
+  if (product.availableVariants?.length) sections.push(`Available variants: ${product.availableVariants.join("; ")}.`);
+  if (product.about?.length) sections.push(...product.about);
+  return sections.join("\n\n");
+}
+
 

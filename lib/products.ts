@@ -239,6 +239,49 @@ products.push(
 );
 
 
+const updateProduct = (id: string, changes: Partial<Product>) => {
+  const product = products.find(item => item.id === id);
+  if (!product) throw new Error(`Missing product to update: ${id}`);
+  Object.assign(product, changes);
+};
+
+updateProduct("iphone-18-pro", {
+  name: "Apple iPhone 18 Pro · 12 GB + 256 GB · Burgundy",
+  price: 259900,
+  images: ["/products/iphone-18-pro-burgundy.avif", "/products/iphone-18-pro-burgundy-detail.webp"],
+  availableVariants: ["12 GB RAM + 256 GB storage · Burgundy"],
+  atAGlance: ["6.3-inch 120 Hz LTPO OLED", "Apple A20 Pro · 2 nm", "Triple 48 MP rear camera system", "4,056 mAh · 25 W wireless charging", "NPR 259,900 · EMI unavailable"],
+  specifications: [{label:"Build",value:"Ceramic Shield 2 front · Ceramic Shield back · aluminium frame · IP68"},{label:"Display",value:"6.3-inch LTPO Super Retina XDR OLED · 2622 × 1206 · 460 ppi · 120 Hz · up to 3,000 nits HDR"},{label:"Chipset",value:"Apple A20 Pro · 2 nm · six-core CPU · seven-core GPU · vapor chamber"},{label:"Software",value:"iOS 27 · Apple Intelligence · at least 5 years of promised updates"},{label:"Rear cameras",value:"48 MP Fusion main with variable f/1.48–f/4.0 aperture, OIS and PDAF · 48 MP ultrawide · 48 MP periscope with 4× optical zoom and OIS"},{label:"Front camera",value:"18 MP Center Stage · autofocus · OIS"},{label:"Video",value:"Rear recording up to 4K at 120 fps · front recording up to 4K at 60 fps"},{label:"Battery and charging",value:"4,056 mAh · wired charging to 50% in about 15 minutes · 25 W wireless charging"},{label:"Memory",value:"12 GB RAM · 256 GB storage"},{label:"Connectivity",value:"5G · Wi-Fi 7 · Bluetooth 6.0 · NFC · USB-C 3.2 Gen 2 · dual SIM (nano-SIM + eSIM)"},{label:"Other features",value:"TrueDepth Face ID · stereo speakers · Apple Intelligence · Emergency SOS via satellite"}],
+  description: "Apple iPhone 18 Pro in Burgundy with 12 GB RAM and 256 GB storage. NPR 259,900. EMI unavailable."
+});
+updateProduct("iphone-18-pro-max", {
+  name: "Apple iPhone 18 Pro Max · 12 GB + 256 GB · Silver",
+  price: 279900,
+  availableVariants: ["12 GB RAM + 256 GB storage · Silver"],
+  atAGlance: ["6.9-inch 120 Hz LTPO OLED", "Apple A20 Pro · 2 nm", "Triple 48 MP rear camera system", "5,391 mAh · 25 W wireless charging", "NPR 279,900 · EMI unavailable"],
+  specifications: [{label:"Build",value:"Ceramic Shield 2 front · Ceramic Shield back · aluminium frame · IP68 · 249 g"},{label:"Display",value:"6.9-inch LTPO Super Retina XDR OLED · 2868 × 1320 · 460 ppi · 120 Hz · up to 3,000 nits HDR"},{label:"Chipset",value:"Apple A20 Pro · 2 nm · six-core CPU · seven-core GPU · vapor chamber"},{label:"Software",value:"iOS 27 · Apple Intelligence · at least 5 years of promised updates"},{label:"Rear cameras",value:"Triple 48 MP · Fusion main with variable aperture and OIS · ultrawide · periscope with 4× optical zoom and OIS"},{label:"Front camera",value:"18 MP Center Stage · autofocus · OIS"},{label:"Video",value:"Rear recording up to 4K at 120 fps · front recording up to 4K at 60 fps"},{label:"Battery and charging",value:"5,391 mAh · wired charging to 50% in about 15 minutes · 25 W wireless charging"},{label:"Memory",value:"12 GB RAM · 256 GB storage"},{label:"Connectivity",value:"5G · Wi-Fi 7 · Bluetooth 6.0 · NFC · USB-C 3.2 Gen 2 · dual SIM (nano-SIM + eSIM)"},{label:"Other features",value:"TrueDepth Face ID · stereo speakers · Apple Intelligence · Emergency SOS via satellite"}],
+  description: "Apple iPhone 18 Pro Max in Silver with 12 GB RAM and 256 GB storage. NPR 279,900. EMI unavailable."
+});
+updateProduct("iphone-duo", {
+  name: "Apple iPhone Duo · 12 GB + 256 GB · Night Sky",
+  price: 430900,
+  availableVariants: ["12 GB RAM + 256 GB storage · Night Sky"],
+  atAGlance: ["7.6-inch inner + 5.4-inch cover OLED", "Apple A20 Pro · 2 nm", "Dual 48 MP rear cameras", "5,400 mAh · 25 W wireless charging", "NPR 430,900 · EMI unavailable"],
+  specifications: [{label:"Build",value:"Foldable · titanium frame and hinge · Ceramic Shield 2 · IP68 · 254 g"},{label:"Displays",value:"7.6-inch inner and 5.4-inch cover LTPO Super Retina XDR OLED · 120 Hz · up to 3,000 nits peak"},{label:"Chipset",value:"Apple A20 Pro · 2 nm · six-core CPU · seven-core GPU"},{label:"Software",value:"iOS 27 · Apple Intelligence · foldable multitasking features"},{label:"Rear cameras",value:"48 MP main with OIS and sensor-shift · 48 MP ultrawide"},{label:"Front cameras",value:"12 MP inner under-display camera · 12 MP cover camera with autofocus"},{label:"Video",value:"Rear recording up to 4K at 120 fps · front recording up to 4K at 60 fps"},{label:"Battery and charging",value:"5,400 mAh · 25 W wireless MagSafe/Qi2 charging"},{label:"Memory",value:"12 GB RAM · 256 GB storage"},{label:"Connectivity",value:"5G · Wi-Fi 7 · Bluetooth 7.0 · NFC · USB-C 3.2 with DisplayPort · eSIM"},{label:"Other features",value:"Side-mounted fingerprint reader · stereo speakers · hinge-angle sensors · satellite emergency features"}],
+  description: "Apple iPhone Duo foldable in Night Sky with 12 GB RAM and 256 GB storage. NPR 430,900. EMI unavailable."
+});
+
+const iphone18Pro = products.find(item => item.id === "iphone-18-pro")!;
+const iphone18ProMax = products.find(item => item.id === "iphone-18-pro-max")!;
+const iphoneDuo = products.find(item => item.id === "iphone-duo")!;
+products.push(
+  {...iphone18Pro, id:"iphone-18-pro-512gb", name:"Apple iPhone 18 Pro · 12 GB + 512 GB · Burgundy", price:293899, availableVariants:["12 GB RAM + 512 GB storage · Burgundy"], atAGlance:["6.3-inch 120 Hz LTPO OLED","Apple A20 Pro · 2 nm","Triple 48 MP rear camera system","4,056 mAh · 25 W wireless charging","NPR 293,899 · EMI unavailable"], specifications:iphone18Pro.specifications?.map(spec=>spec.label==="Memory"?{...spec,value:"12 GB RAM · 512 GB storage"}:spec), description:"Apple iPhone 18 Pro in Burgundy with 12 GB RAM and 512 GB storage. NPR 293,899. EMI unavailable."},
+  {...iphone18ProMax, id:"iphone-18-pro-max-512gb", name:"Apple iPhone 18 Pro Max · 12 GB + 512 GB · Silver", price:314500, availableVariants:["12 GB RAM + 512 GB storage · Silver"], atAGlance:["6.9-inch 120 Hz LTPO OLED","Apple A20 Pro · 2 nm","Triple 48 MP rear camera system","5,391 mAh · 25 W wireless charging","NPR 314,500 · EMI unavailable"], specifications:iphone18ProMax.specifications?.map(spec=>spec.label==="Memory"?{...spec,value:"12 GB RAM · 512 GB storage"}:spec), description:"Apple iPhone 18 Pro Max in Silver with 12 GB RAM and 512 GB storage. NPR 314,500. EMI unavailable."},
+  {...iphoneDuo, id:"iphone-duo-512gb", name:"Apple iPhone Duo · 12 GB + 512 GB · Night Sky", price:461000, availableVariants:["12 GB RAM + 512 GB storage · Night Sky"], atAGlance:["7.6-inch inner + 5.4-inch cover OLED","Apple A20 Pro · 2 nm","Dual 48 MP rear cameras","5,400 mAh · 25 W wireless charging","NPR 461,000 · EMI unavailable"], specifications:iphoneDuo.specifications?.map(spec=>spec.label==="Memory"?{...spec,value:"12 GB RAM · 512 GB storage"}:spec), description:"Apple iPhone Duo foldable in Night Sky with 12 GB RAM and 512 GB storage. NPR 461,000. EMI unavailable."},
+  {...iphoneDuo, id:"iphone-duo-1tb", name:"Apple iPhone Duo · 12 GB + 1 TB · Night Sky", price:543500, availableVariants:["12 GB RAM + 1 TB storage · Night Sky"], atAGlance:["7.6-inch inner + 5.4-inch cover OLED","Apple A20 Pro · 2 nm","Dual 48 MP rear cameras","5,400 mAh · 25 W wireless charging","NPR 543,500 · EMI unavailable"], specifications:iphoneDuo.specifications?.map(spec=>spec.label==="Memory"?{...spec,value:"12 GB RAM · 1 TB storage"}:spec), description:"Apple iPhone Duo foldable in Night Sky with 12 GB RAM and 1 TB storage. NPR 543,500. EMI unavailable."},
+  {...iphoneDuo, id:"iphone-duo-2tb", name:"Apple iPhone Duo · 12 GB + 2 TB · Night Sky", price:667900, availableVariants:["12 GB RAM + 2 TB storage · Night Sky"], atAGlance:["7.6-inch inner + 5.4-inch cover OLED","Apple A20 Pro · 2 nm","Dual 48 MP rear cameras","5,400 mAh · 25 W wireless charging","NPR 667,900 · EMI unavailable"], specifications:iphoneDuo.specifications?.map(spec=>spec.label==="Memory"?{...spec,value:"12 GB RAM · 2 TB storage"}:spec), description:"Apple iPhone Duo foldable in Night Sky with 12 GB RAM and 2 TB storage. NPR 667,900. EMI unavailable."}
+);
+
 const emiBrands = new Set(["Samsung", "LG", "Xiaomi", "Redmi", "OnePlus", "Nothing"]);
 export function isEmiEligible(product: Product) {
   return typeof product.price === "number" && product.price > 30000 && product.brands.split(" · ").some(brand => emiBrands.has(brand.trim())) && (product.emiAvailable || product.emiMonthly !== undefined);
